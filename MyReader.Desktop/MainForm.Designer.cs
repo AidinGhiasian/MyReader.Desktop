@@ -180,9 +180,9 @@ namespace MyReader.Desktop
             lblRecentDescription.AutoSize = true;
             lblRecentDescription.Font = new Font("Segoe UI", 9F);
             lblRecentDescription.ForeColor = Color.FromArgb(145, 153, 165);
-            lblDescription.Location = new Point(53, 205);
+            lblRecentDescription.Location = new Point(53, 205);
             lblRecentDescription.Name = "lblRecentDescription";
-            lblDescription.Text = "Your documents. Beautifully organized.";
+            lblRecentDescription.Text = "Your documents. Beautifully organized.";
 
 
             // MainForm

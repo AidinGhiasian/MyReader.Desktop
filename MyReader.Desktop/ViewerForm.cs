@@ -14,10 +14,9 @@ namespace MyReader.Desktop
         public ViewerForm()
         {
             InitializeComponent();
-            _ = InitializeDocumentViewerAsync();
             CenterDocumentPage();
-
             PageContainer.Resize += (s, e) => CenterDocumentPage();
+            FormClosing += ViewerForm_FormClosing;
         }
 
         private void DocumentPage_Paint(object sender, PaintEventArgs e)
@@ -45,16 +44,13 @@ namespace MyReader.Desktop
         {
             lblFileName.Text = fileName;
         }
-        private async Task InitializeDocumentViewerAsync()
+        public async Task LoadHtmlAsync(string html)
         {
             await DocumentViewer.EnsureCoreWebView2Async();
 
             DocumentViewer.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
             DocumentViewer.CoreWebView2.Settings.IsStatusBarEnabled = false;
-        }
-        public async Task LoadHtmlAsync(string html)
-        {
-            await DocumentViewer.EnsureCoreWebView2Async();
+
             DocumentViewer.DefaultBackgroundColor = Color.FromArgb(17, 19, 24);
             DocumentViewer.NavigateToString(html);
         }
@@ -107,6 +103,21 @@ namespace MyReader.Desktop
         """;
 
             await LoadHtmlAsync(html);
+        }
+        private void ViewerForm_FormClosing(object? sender,FormClosingEventArgs e)
+        {
+            if(e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel  = true;
+                Hide();
+
+                var mainForm = Application.OpenForms.OfType<MainForm>().FirstOrDefault();
+                if(mainForm!= null)
+                {
+                    mainForm.Show();
+                    mainForm.Activate();
+                }
+            }
         }
     }
 }
