@@ -59,9 +59,11 @@ namespace MyReader.Desktop
                 if (result.ContentType == "text/plain")
                 {
                     await _viewerForm.LoadTextAsync(result.Content);
-                }else
+                }
+                else
                 {
                     MessageBox.Show("Currently, only TXT files are supported.");
+                    return;
                 }
                 _viewerForm.SetFileName(result.FileName);
                 _viewerForm.Show();
